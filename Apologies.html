@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Apology to You</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #ffe6e6; color: #333; text-align: center; padding: 20px; margin: 0; overflow: hidden; position: relative; }
+        h1 { color: #d63384; font-size: 2.5em; margin-bottom: 20px; }
+        nav { margin-bottom: 30px; }
+        nav a { margin: 0 15px; text-decoration: none; color: #d63384; font-weight: bold; font-size: 1.2em; cursor: pointer; }
+        nav a:hover, nav a.active { text-decoration: underline; font-weight: bolder; }
+        .progress-bar { width: 80%; height: 20px; background-color: #f0f0f0; border-radius: 10px; margin: 20px auto; overflow: hidden; }
+        .progress-fill { height: 100%; background-color: #d63384; transition: width 1s ease; }
+        .page { display: none; max-width: 600px; margin: auto; opacity: 0; transition: opacity 2s; }
+        .page.active { display: block; }
+        p { font-size: 1.2em; line-height: 1.6; }
+        a.button { display: inline-block; margin: 10px; padding: 10px 20px; background-color: #d63384; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
+        a.button:hover { background-color: #b02a6a; }
+        #welcome { font-style: italic; color: #666; margin-bottom: 20px; }
+        /* Confetti animation */
+        .confetti { position: absolute; width: 10px; height: 10px; background-color: #d63384; border-radius: 50%; animation: confetti-fall 3s linear infinite; }
+        @keyframes confetti-fall { 0% { transform: translateY(-10px); opacity: 1; } 100% { transform: translateY(100vh); opacity: 0; } }
+        /* Modal styles */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background-color: white; padding: 20px; border-radius: 10px; text-align: center; max-width: 400px; }
+        .modal button { margin-top: 10px; }
+        /* Secret button */
+        #secret-btn { position: absolute; top: 50%; right: 20px; background: none; border: none; font-size: 1.5em; cursor: pointer; color: #d63384; opacity: 0.5; }
+        #secret-btn:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <nav>
+        <a href="#" data-page="page1" class="active">Apologies</a> |
+        <a href="#" data-page="page2">Explanation</a> |
+        <a href="#" data-page="page3">Promises</a>
+    </nav>
+
+    <!-- Page 1 -->
+    <div id="page1" class="page active">
+        <div id="welcome"></div>
+        <h1>I'm So Sorry, My Bindok🤍</h1>
+        <p>Krutiksha, Ik I messed this all up by going to sleep without telling  about it to you. I know I hurted you, and I feel terrible about it. You really mean the world for me, and I hate the fact that I made you worry.</p>
+        <p>Let me plss explain what happened😭...</p>
+        <a href="#" data-page="page2" class="button">Next</a>
+    </div>
+
+    <!-- Page 2 -->
+    <div id="page2" class="page">
+        <button id="secret-btn">🤫</button>
+        <h1>What Happened</h1>
+        <p>As you know mai kal raat soo nhi paya and aaj ka din itna jyada exhausting tha ki mai ghar aake aapse baat krte krte so gyaa plss mujhe maaf krdo mere laptop k background me Ig chalu tha yawrr😭 isliye mai active dikh rha tha.</p>
+        <p>I value and respect our communication so much, and I'm sorry for making you worry. It was a stupid mistake on my part plss forgive me 😭😭.</p>
+        <a href="#" data-page="page1" class="button">Back</a> <a href="#" data-page="page3" class="button">Next</a>
+    </div>
+
+    <!-- Page 3 -->
+    <div id="page3" class="page">
+        <h1>My Promise to You</h1>
+        <p>From now on, I'll always let you know if I'm going to sleep or stepping away. Let's talk more openly and make sure this doesn't happen again. I love you and want to make this right.</p>
+        <p>Can you plss forgive me? I miss you already.</p>
+        <p>With all my heart, Parth 💕</p>
+        <a href="#" data-page="page2" class="button">Back</a> <a href="#" data-page="page1" class="button">Start Over</a>
+        <button id="forgive-btn" class="button">Forgive Me?</button>
+    </div>
+
+    <!-- Modal for forgiveness -->
+    <div id="forgive-modal" class="modal">
+        <div class="modal-content">
+            <h2>Okay, Fine... 😏</h2>
+            <p>I promise to never sleep again! (Just kidding... but seriously, I love you and I'm sorry. Will you forgive this sleepyhead?)</p>
+            <button id="close-modal" class="button">Yes, I Forgive You! 💕</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('.page');
+            const navLinks = document.querySelectorAll('nav a');
+            const progressFill = document.getElementById('progress-fill');
+            const welcomeDiv = document.getElementById('welcome');
+            const forgiveModal = document.getElementById('forgive-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const forgiveBtn = document.getElementById('forgive-btn');
+            const secretBtn = document.getElementById('secret-btn');
+
+            // Playful alert on first load
+            if (!localStorage.getItem('apologyVisited')) {
+                alert('Warning: This apology might make you smile too much! 🥰');
+                welcomeDiv.textContent = 'Welcome to my heartfelt apology. Let\'s go through this together.';
+                localStorage.setItem('apologyVisited', 'true');
+            }
+
+            // Function to show a page
+            function showPage(pageId) {
+                pages.forEach(page => page.classList.remove('active'));
+                document.getElementById(pageId).classList.add('active');
+                navLinks.forEach(link => link.classList.remove('active'));
+                document.querySelector(`[data-page="${pageId}"]`).classList.add('active');
+
+                // Update progress bar
+                if (pageId === 'page1') progressFill.style.width = '33%';
+                else if (pageId === 'page2') progressFill.style.width = '66%';
+                else if (pageId === 'page3') progressFill.style.width = '100%';
+
+                // Fade in
+                setTimeout(() => { document.getElementById(pageId).style.opacity = 1; }, 100);
+            }
+
+            // Forgive me button and modal
+            forgiveBtn.addEventListener('click', () => {
+                forgiveModal.style.display = 'flex';
+                // Add confetti
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }
+            });
+            closeModalBtn.addEventListener('click', () => {
+                forgiveModal.style.display = 'none';
+            });
+
+            // Secret button
+            secretBtn.addEventListener('click', () => {
+                alert('Psst... I hid this because I\'m sneaky, just like forgetting to say goodnight! But I promise to be better. 😜');
+            });
+
+            // Add click listeners to nav and buttons
+            document.querySelectorAll('[data-page]').forEach(element => {
+                element.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showPage(e.target.getAttribute('data-page'));
+                });
+            });
+
+            // Start with Page 1
+            showPage('page1');
+        });
+    </script>
+</body>
+</html>
